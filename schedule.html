@@ -1,79 +1,534 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plan Our Day ❤️</title>
+
+  <title>Our Little Plan ❤️</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .romantic-page {
+      min-height: 100vh;
+    }
+
+    .romantic-card {
+      width: min(720px, 100%);
+      padding: 35px 22px;
+      text-align: center;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 20px 60px rgba(70,40,90,0.20);
+      position: relative;
+      z-index: 2;
+    }
+
+    .tiny-heart {
+      font-size: 45px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    .romantic-kicker {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      opacity: .6;
+      margin: 8px 0;
+    }
+
+    .romantic-card h1 {
+      font-size: clamp(34px, 8vw, 55px);
+      margin-bottom: 12px;
+    }
+
+    .romantic-intro {
+      max-width: 570px;
+      margin: auto;
+      line-height: 1.7;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .choice-section {
+      margin: 28px 0;
+    }
+
+    .choice-section h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .choice-grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choice input {
+      display: none;
+    }
+
+    .choice span {
+      display: flex;
+      min-height: 105px;
+      padding: 15px 8px;
+      border-radius: 20px;
+      background: #fff;
+      border: 2px solid #eadcf0;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: all .25s ease;
+      box-shadow: 0 5px 15px rgba(100,50,120,.06);
+    }
+
+    .choice span b {
+      font-size: 27px;
+      margin-bottom: 6px;
+    }
+
+    .choice span small {
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.25;
+    }
+
+    .choice input:checked + span {
+      background: linear-gradient(135deg, #f6d7ec, #eadcff);
+      border-color: #a451c8;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(150,70,180,.20);
+    }
+
+    .choice.wide span {
+      min-height: 90px;
+    }
+
+    .featured span {
+      background: #fff0f7;
+    }
+
+    .romantic-input {
+      text-align: left;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+
+    .romantic-input label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .romantic-input input,
+    .romantic-input textarea {
+      width: 100%;
+      border: 2px solid #eadcf0;
+      border-radius: 15px;
+      padding: 14px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      background: white;
+    }
+
+    .romantic-input input:focus,
+    .romantic-input textarea:focus {
+      border-color: #a451c8;
+    }
+
+    .romantic-submit {
+      width: min(600px, 100%);
+      border: none;
+      border-radius: 999px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, #a451c8, #d95c9d);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(150,70,180,.25);
+      transition: .25s;
+    }
+
+    .romantic-submit:hover {
+      transform: translateY(-3px);
+    }
+
+    .romantic-submit:disabled {
+      opacity: .7;
+      cursor: wait;
+    }
+
+    .form-note {
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: .55;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -50px;
+      font-size: 28px;
+      opacity: .25;
+      animation: rise 8s linear infinite;
+    }
+
+    .floating-hearts span:nth-child(1) { left: 8%; animation-delay: 0s; }
+    .floating-hearts span:nth-child(2) { left: 20%; animation-delay: 2s; }
+    .floating-hearts span:nth-child(3) { left: 35%; animation-delay: 4s; }
+    .floating-hearts span:nth-child(4) { left: 50%; animation-delay: 1s; }
+    .floating-hearts span:nth-child(5) { left: 65%; animation-delay: 3s; }
+    .floating-hearts span:nth-child(6) { left: 76%; animation-delay: 5s; }
+    .floating-hearts span:nth-child(7) { left: 88%; animation-delay: 2.5s; }
+    .floating-hearts span:nth-child(8) { left: 95%; animation-delay: 6s; }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0) rotate(0deg);
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+      }
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    @media(max-width:600px) {
+      .romantic-card {
+        padding: 28px 15px;
+        border-radius: 22px;
+      }
+
+      .choice-grid,
+      .choice-grid.three {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .choice span {
+        min-height: 95px;
+      }
+
+      .romantic-intro {
+        font-size: 15px;
+      }
+    }
+  </style>
+
 </head>
-<body class="page2">
-  <main class="card">
-    <div class="emoji">🥳</div>
-    <p class="small-title">Let's plan the fun</p>
-    <h1>Choose Our Plan ❤️</h1>
 
-    <form action="https://formsubmit.co/aditya2001kadams@gmail.com" method="POST">
+<body class="page2 romantic-page">
 
-      <input type="hidden" name="_subject" value="🎂 Birthday Plan Response">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="thankyou.html">
+  <div class="floating-hearts" aria-hidden="true">
+    <span>♥</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+    <span>♥</span>
+    <span>♡</span>
+  </div>
 
-      
+  <main class="romantic-card">
 
-      <div class="form-group">
-        <label for="date">Select Date</label>
-        <select id="date" name="Date" required>
-          <option value="" selected disabled>Choose a date</option>
-          <option value="1 August">1 August</option>
-          <option value="8 August">8 August</option>
-          <option value="15 August">15 August</option>
-        </select>
-      </div>
+```
+<div class="tiny-heart">♡</div>
 
-      <div class="form-group">
-        <label for="time">Select Time</label>
-        <select id="time" name="Time" required>
-          <option value="" selected disabled>Choose time</option>
-          <option value="Full Day">Full Day</option>
-          <option value="Afternoon Only">Afternoon Only</option>
-          <option value="Evening Only">Evening Only</option>
-        </select>
-      </div>
+<p class="romantic-kicker">
+  Just you, me & a little adventure
+</p>
 
-      <div class="form-group">
-        <label for="place">Select Place</label>
-        <select id="place" name="Place" required>
-          <option value="" selected disabled>Choose a place</option>
-          <option value="Metro Mall Kalyan">Metro Mall Kalyan</option>
-          <option value="Korum Mall Thane">Korum Mall Thane</option>
-          <option value="CSMT Street">CSMT Street</option>
-        </select>
-      </div>
+<h1>Where should we go? 💕</h1>
 
-      <div class="form-group">
-        <label for="plan">Select Plan</label>
-        <select id="plan" name="Plan" required>
-          <option value="" selected disabled>Choose a plan</option>
-          <option value="Shopping">Shopping 🛍️</option>
-          <option value="Fun Games">Fun Games 🎮</option>
-          <option value="Food Exploring">Food Exploring 🍕</option>
-          <option value="All Above">All Above ❤️</option>
-        </select>
-      </div>
+<p class="romantic-intro">
+  Pick what feels perfect for our day.
+  No wrong answers — the best part is spending
+  the day together. ✨
+</p>
 
-      <div class="form-group">
-        <label for="message">Anything else?</label>
-        <textarea id="message" name="Message" rows="3"
-          placeholder="Optional message..."></textarea>
-      </div>
+<!--
+  IMPORTANT:
+  The form is submitted to a hidden iframe.
+  Therefore FormSubmit's page will NOT replace our website.
+-->
 
-      <button class="btn submit-btn" type="submit">Confirm Our Plan ❤️</button>
-    </form>
+<form
+  id="birthdayForm"
+  action="https://formsubmit.co/aditya2001kadams@gmail.com"
+  method="POST"
+  target="hiddenFormFrame"
+>
 
-    <p class="privacy-note">
-      Your selection will be sent privately as a birthday-plan response.
-    </p>
+  <input type="hidden" name="_subject"
+         value="💕 Birthday Plan Response">
+
+  <input type="hidden" name="_captcha"
+         value="false">
+
+  <input type="hidden" name="_template"
+         value="table">
+
+  <!-- No _next redirect here -->
+
+  <div class="choice-section">
+
+    <h2>📅 Pick our date</h2>
+
+    <div class="choice-grid three">
+
+      <label class="choice">
+        <input type="radio" name="Date"
+               value="1 August" required>
+
+        <span>
+          <b>1</b>
+          <small>August</small>
+        </span>
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="Date"
+               value="8 August">
+
+        <span>
+          <b>8</b>
+          <small>August</small>
+        </span>
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="Date"
+               value="15 August">
+
+        <span>
+          <b>15</b>
+          <small>August</small>
+        </span>
+      </label>
+
+    </div>
+  </div>
+
+
+  <div class="choice-section">
+
+    <h2>⏰ How long should we enjoy?</h2>
+
+    <div class="choice-grid">
+
+      <label class="choice wide">
+        <input type="radio" name="Time"
+               value="Full Day" required>
+
+        <span>
+          <b>☀️</b>
+          <small>Full Day</small>
+        </span>
+      </label>
+
+      <label class="choice wide">
+        <input type="radio" name="Time"
+               value="Afternoon Only">
+
+        <span>
+          <b>🌤️</b>
+          <small>Afternoon Only</small>
+        </span>
+      </label>
+
+      <label class="choice wide">
+        <input type="radio" name="Time"
+               value="Evening Only">
+
+        <span>
+          <b>🌙</b>
+          <small>Evening Only</small>
+        </span>
+      </label>
+
+    </div>
+  </div>
+
+
+  <div class="choice-section">
+
+    <h2>📍 Pick our place</h2>
+
+    <div class="choice-grid">
+
+      <label class="choice wide">
+        <input type="radio" name="Place"
+               value="Metro Mall Kalyan" required>
+
+        <span>
+          <b>🛍️</b>
+          <small>Metro Mall Kalyan</small>
+        </span>
+      </label>
+
+      <label class="choice wide">
+        <input type="radio" name="Place"
+               value="Korum Mall Thane">
+
+        <span>
+          <b>✨</b>
+          <small>Korum Mall Thane</small>
+        </span>
+      </label>
+
+      <label class="choice wide">
+        <input type="radio" name="Place"
+               value="CSMT Street">
+
+        <span>
+          <b>🌆</b>
+          <small>CSMT Street</small>
+        </span>
+      </label>
+
+    </div>
+  </div>
+
+
+  <div class="choice-section">
+
+    <h2>🎀 What should we do?</h2>
+
+    <div class="choice-grid">
+
+      <label class="choice wide">
+        <input type="radio" name="Plan"
+               value="Shopping" required>
+
+        <span>
+          <b>🛍️</b>
+          <small>Shopping</small>
+        </span>
+      </label>
+
+      <label class="choice wide">
+        <input type="radio" name="Plan"
+               value="Fun Games">
+
+        <span>
+          <b>🎮</b>
+          <small>Fun Games</small>
+        </span>
+      </label>
+
+      <label class="choice wide">
+        <input type="radio" name="Plan"
+               value="Food Exploring">
+
+        <span>
+          <b>🍕</b>
+          <small>Food Exploring</small>
+        </span>
+      </label>
+
+      <label class="choice wide featured">
+        <input type="radio" name="Plan"
+               value="All Above">
+
+        <span>
+          <b>❤️</b>
+          <small>All Above</small>
+        </span>
+      </label>
+
+    </div>
+  </div>
+
+
+ 
+
+
+  <div class="form-group romantic-input">
+
+    <label for="message">
+      A little message (optional) ✍️
+    </label>
+
+    <textarea
+      id="message"
+      name="Message"
+      rows="3"
+      placeholder="Anything you want to tell me..."
+    ></textarea>
+
+  </div>
+
+
+  <button
+    id="submitButton"
+    class="romantic-submit"
+    type="submit"
+  >
+    Confirm our little adventure 💖
+  </button>
+
+  <p class="form-note">
+    Your choices will be sent as a little birthday surprise. ✨
+  </p>
+
+</form>
+
+<!-- Hidden destination for FormSubmit -->
+<iframe
+  name="hiddenFormFrame"
+  id="hiddenFormFrame"
+  style="display:none;"
+></iframe>
+```
+
   </main>
+
+  <script>
+
+    const form = document.getElementById("birthdayForm");
+    const button = document.getElementById("submitButton");
+
+    form.addEventListener("submit", function(event) {
+
+      // Allow the browser to perform the normal POST.
+      // The target iframe keeps FormSubmit's response hidden.
+
+      button.disabled = true;
+      button.innerHTML = "Sending your little plan... 💌";
+
+      /*
+        Give FormSubmit time to receive the POST request,
+        then move to the thank-you page.
+      */
+
+      setTimeout(function() {
+
+        window.location.href = "thankyou.html";
+
+      }, 1800);
+
+    });
+
+  </script>
+
 </body>
 </html>
